@@ -1,0 +1,7 @@
+.env
+secrets/
+*.json
+**/token*.json
+**/*token*
+chroma_data/
+data/
