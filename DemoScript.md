@@ -161,6 +161,6 @@ python -m src.app ingest-gmail --user userB --gmail userB@gmail.com --label INBO
 streamlit run streamlit_app.py
 ```
 
-* Log in as `UserA / Ottometric1` or `UserB / Ottometric2`
+* Log in as `UserA` or `UserB`, using the passwords you set in `.env` (`DEMO_USERA_PASSWORD`, `DEMO_USERB_PASSWORD`)
 * Use “Refresh Mailbox” to ingest latest emails
 * Use the chat UI to query the mailbox with citations and source links

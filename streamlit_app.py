@@ -1,3 +1,5 @@
+import hmac
+import os
 import time
 from pathlib import Path
 import streamlit as st
@@ -11,13 +13,24 @@ from src.gmail_ingest import get_gmail_service, ingest_gmail_to_chroma
 
 
 # -----------------------------
-# Hardcoded demo credentials
-# (For submission/demo only; move to env or secrets manager later.)
+# Demo login
+# Passwords come from the environment (.env), never from source control.
+# Set DEMO_USERA_PASSWORD and DEMO_USERB_PASSWORD; a user with no password set cannot log in.
 # -----------------------------
 CREDENTIALS = {
-    "UserA": {"password": "Ottometric1", "user_id": "userA"},
-    "UserB": {"password": "Ottometric2", "user_id": "userB"},
+    "UserA": {"password_env": "DEMO_USERA_PASSWORD", "user_id": "userA"},
+    "UserB": {"password_env": "DEMO_USERB_PASSWORD", "user_id": "userB"},
 }
+
+
+def check_password(username: str, password: str) -> bool:
+    entry = CREDENTIALS.get(username)
+    if not entry:
+        return False
+    expected = os.getenv(entry["password_env"], "")
+    if not expected:
+        return False
+    return hmac.compare_digest(expected.encode(), password.encode())
 
 
 def require_login():
@@ -35,7 +48,7 @@ def require_login():
     if submitted:
         u = (username or "").strip()
         p = (password or "").strip()
-        if u in CREDENTIALS and CREDENTIALS[u]["password"] == p:
+        if check_password(u, p):
             st.session_state.logged_in = True
             st.session_state.username = u
             st.session_state.user_id = CREDENTIALS[u]["user_id"]
@@ -45,7 +58,7 @@ def require_login():
         else:
             st.error("Invalid username or password.")
 
-    st.caption("Demo login only. In production, I would use proper auth and never hardcode passwords.")
+    st.caption("Demo login only. Passwords are read from environment variables; in production I would use proper auth.")
     return False
 
 

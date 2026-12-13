@@ -25,19 +25,21 @@ This system is configured with **two separate users**, each with isolated data a
 
 ### Streamlit Login Credentials
 
-| User   | Username | Password      |
-| ------ | -------- | ------------- |
-| User A | `userA`  | `Ottometric1` |
-| User B | `userB`  | `Ottometric2` |
+| User   | Username | Password |
+| ------ | -------- | -------- |
+| User A | `userA`  | set `DEMO_USERA_PASSWORD` in `.env` |
+| User B | `userB`  | set `DEMO_USERB_PASSWORD` in `.env` |
 
 ### Gmail Accounts
 
 Each Streamlit user maps directly to a dedicated Gmail inbox:
 
-| User   | Gmail Address               | Gmail Password |
-| ------ | --------------------------- | -------------- |
-| User A | `useraottometric@gmail.com` | `Ottometric1`  |
-| User B | `userbottometric@gmail.com` | `Ottometric2`  |
+| User   | Gmail Address               |
+| ------ | --------------------------- |
+| User A | `useraottometric@gmail.com` |
+| User B | `userbottometric@gmail.com` |
+
+Gmail access uses Google OAuth (see below), so no Gmail password is stored in this project.
 
 You may send emails to these inboxes from any external account. Emails can include arbitrary text content and attachments.
 
